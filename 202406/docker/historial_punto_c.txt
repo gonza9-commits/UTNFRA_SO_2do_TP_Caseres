@@ -1,0 +1,151 @@
+    1  cd
+    2  git --version
+    3  git clone https://github.com/upszot/UTN-FRA_SO_Examenes.git
+    4  cat ./UTN-FRA_SO_Examenes/202406/script_Precondicion.sh
+    5  cd ./UTN-FRA_SO_Examenes/202406/script_Precondicion.sh
+    6  chmod +x ./UTN-FRA_SO_Examenes/202406/script_Precondicion.sh
+    7  ./UTN-FRA_SO_Examenes/202406/script_Precondicion.sh
+    8  source ~/.bashrc && history -a
+    9  source ~/.bashrc
+   10  sudo apt install wget gpg
+   11  ansible -version
+   12  ansible --version
+   13  sudo apt update
+   14  sudo apt install wget gpg
+   15  UBUNTU_CODENAME=jammy
+   16  wget -O- "https://keyserver.ubuntu.com/pks/lookup?fingerprint=on&op=get&search=0x6125E2A8C77F2818FB7BD15B93C4A3FD7BB9C367" | sudo gpg --dearmour -o /usr/share/keyrings/ansible-archive-keyring.gpg
+   17  echo "deb [signed-by=/usr/share/keyrings/ansible-archive-keyring.gpg] http://ppa.launchpad.net/ansible/ansible/ubuntu $UBUNTU_CODENAME main" | sudo tee /etc/apt/sources.list.d/ansible.list
+   18  sudo apt update && sudo apt install ansible
+   19  ansible --version
+   20  sudo systemctl status docker
+   21  exit
+   22  su vagrant
+   23  exit
+   24  cd
+   25  sudo apt-get update
+   26  sudo apt-get install ca-certificates curl
+   27  sudo install -m 0755 -d /etc/apt/keyrings
+   28  sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+   29  sudo chmod a+r /etc/apt/keyrings/docker.asc
+   30  echo   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+   31    $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" |   sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+   32  sudo apt-get update
+   33  sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+   34  sudo systemctl status docker
+   35  caseres@Parcial2:~$ sudo systemctl status docker
+   36  Unit docker.service could not be found.
+   37  caseres@Parcial2:~$
+   38  sudo apt-get update
+   39  sudo apt-get install ca-certificates curl
+   40  sudo install -m 0755 -d /etc/apt/keyrings
+   41  sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+   42  sudo chmod a+r /etc/apt/keyrings/docker.asc
+   43  echo   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+   44    $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" |   sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+   45  sudo apt-get update
+   46  sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+   47  sudo apt-get install --fix-missing docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+   48  sudo curl -L "https://github.com/docker/compose/releases/download/v2.40.3/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+   49  sudo chmod +x /usr/local/bin/docker-compose
+   50  docker-compose --version
+   51  sudo systemctl status docker
+   52  sudo docker run hello-world
+   53  exit
+   54  cd
+   55  vagrant@Parcial2:~$ fdisk /dev/sdd
+   56  Welcome to fdisk (util-linux 2.37.2).
+   57  Changes will remain in memory only, until you decide to write them.
+   58  Be careful before using the write command.
+   59  fdisk: cannot open /dev/sdd: Permission denied
+   60  vagrant@Parcial2:~$
+   61  sudo fdisk /dev/sdd
+   62  vgcreate vg_datos /dev/sdd1
+   63  sudo vgcreate vg_datos /dev/sdd1
+   64  lvcreate -L 5MB vg_datos -n lv_docker
+   65  sudo lvcreate -L 5MB vg_datos -n lv_docker
+   66  lvcreate -L 1.5GB vg_datos -n lv_workareas
+   67  sudo lvcreate -L 1.5GB vg_datos -n lv_workareas
+   68  sudo mkfs.ext4 /dev/mapper/vg_datos-lv_docker
+   69  sudo mount /dev/mapper/vg_datos-lv_docker /var/lib/docker/
+   70  df -h
+   71  sudo mount /dev/mapper/vg_datos-lv_workareas /work/
+   72  sudo mkdir -p /work/
+   73  sudo mount /dev/mapper/vg_datos-lv_workareas /work/
+   74  sudo fdisk -l
+   75  sudo fdisk /dev/sdc
+   76  sudo pvcreate /dev/sdc1 
+   77  vgcreate vg_temp /dev/sdc1
+   78  sudo vgcreate vg_temp /dev/sdc1
+   79  sudo lvcreate -L 512MB vg_temp -n lv_swap
+   80  sudo mkswap /dev/mapper/vg_temp-lv_swap
+   81  sudo swapon /dev/mapper/vg_temp-lv_swap
+   82  free -h
+   83   sudo systemctl restart docker
+   84  sudo systemctl restart docker
+   85  sudo systemctl status docker
+   86  cat << END >> Punto_A.sh
+   87   sudo fdisk /dev/sdd
+   88  n
+   89  p
+   90  1
+   91  enter
+   92  enter
+   93  t
+   94  8e
+   95  w
+   96  sudo vgcreate vg_datos /dev/sdd1
+   97  sudo lvcreate -L 5MB vg_datos -n lv_docker
+   98  sudo lvcreate -L 1.5GB vg_datos -n lv_workareas
+   99  sudo mkfs.ext4 /dev/mapper/vg_datos-lv_docker
+  100  sudo mkfs.ext4 /dev/mapper/vg_datos-lv_workareas
+  101  sudo mount /dev/mapper/vg_datos-lv_docker /var/lib/docker/
+  102  df -h
+  103  sudo mkdir -p /work/
+  104  sudo mount /dev/mapper/vg_datos-lv_workareas /work/
+  105  df -h
+  106  sudo fdisk -l
+  107  sudo fdisk /dev/sdc
+  108  n
+  109  p
+  110  1
+  111  enter
+  112  enter
+  113  t
+  114  8e
+  115  w
+  116  sudo pvcreate /dev/sdc1
+  117  sudo vgcreate vg_temp /dev/sdc1
+  118  sudo lvcreate -L 512MB vg_temp -n lv_swap
+  119  sudo mkswap /dev/mapper/vg_temp-lv_swap
+  120  sudo swapon /dev/mapper/vg_temp-lv_swap
+  121  free -h
+  122  sudo systemctl restart docker
+  123  sudo systemctl status docker
+  124  END
+  125  mkdir -p RTA_Examen_$(date +%Y%m%d)
+  126  mv Punto_A.sh RTA_Examen_$(date +%Y%m%d)/
+  127  ls RTA_Examen_$(date +%Y%m%d)/
+  128  exit
+  129  cd
+  130  cd UTN-FRA_SO_Examenes/202406/docker/
+  131  vim index.html
+  132  ls
+  133  vim Dockerfile
+  134  docker build -t web1-Caseres /UTN-FRA_SO_Examenes/202406/docker/
+  135  sudo docker build -t web1-Caseres /UTN-FRA_SO_Examenes/202406/docker/
+  136  sudo docker build -t web1-caseres /UTN-FRA_SO_Examenes/202406/docker/
+  137  sudo docker tag web1-caseres gonzalocaseres9/web1-caseres
+  138  sudo docker push gonzalocaseres9/web1-caseres
+  140  vim ~/.docker/config.json
+  141  sudo docker push gonzalocaseres/web1-caseres
+  142  sudo docker push gonzalocaseres9/web1-caseres
+  143  vim ~/.docker/config.json
+  144  sudo docker tag web1-caseres gonzalocaseres9/web1-caseres
+  145  sudo docker push gonzalocaseres9/web1-caseres
+  146  sudo docker login
+  147  sudo docker tag web1-caseres gonzalocaseres9/web1-caseres
+  148  sudo docker push gonzalocaseres9/web1-caseres
+  149  vim run.sh
+  150  chmod +x run.sh
+  151  ./run.sh
+  152  history > historial_punto_c.txt

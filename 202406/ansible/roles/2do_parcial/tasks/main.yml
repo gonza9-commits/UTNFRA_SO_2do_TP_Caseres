@@ -1,0 +1,12 @@
+---
+# tasks file for 2do_parcial
+
+- name: "Datos del alumno"
+  template:
+    src: datos_alumno.j2
+    dest: /tmp/2do_parcial/alumno/datos_alumno.txt
+
+- name: "Datos del equipo"
+  template:
+    src: datos_equipo.j2
+    dest: /tmp/2do_parcial/equipo/datos_equipo.txt

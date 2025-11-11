@@ -1,0 +1,524 @@
+cd
+git --version
+git clone https://github.com/upszot/UTN-FRA_SO_Examenes.git
+cat ./UTN-FRA_SO_Examenes/202406/script_Precondicion.sh
+cd ./UTN-FRA_SO_Examenes/202406/script_Precondicion.sh
+chmod +x ./UTN-FRA_SO_Examenes/202406/script_Precondicion.sh
+./UTN-FRA_SO_Examenes/202406/script_Precondicion.sh
+source ~/.bashrc && history -a
+source ~/.bashrc
+sudo apt install wget gpg
+ansible -version
+ansible --version
+sudo apt update
+sudo apt install wget gpg
+UBUNTU_CODENAME=jammy
+wget -O- "https://keyserver.ubuntu.com/pks/lookup?fingerprint=on&op=get&search=0x6125E2A8C77F2818FB7BD15B93C4A3FD7BB9C367" | sudo gpg --dearmour -o /usr/share/keyrings/ansible-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/ansible-archive-keyring.gpg] http://ppa.launchpad.net/ansible/ansible/ubuntu $UBUNTU_CODENAME main" | sudo tee /etc/apt/sources.list.d/ansible.list
+sudo apt update && sudo apt install ansible
+ansible --version
+sudo systemctl status docker
+exit
+su vagrant
+exit
+cd
+sudo apt-get update
+sudo apt-get install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" |   sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl status docker
+caseres@Parcial2:~$ sudo systemctl status docker
+Unit docker.service could not be found.
+caseres@Parcial2:~$
+sudo apt-get update
+sudo apt-get install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" |   sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo apt-get install --fix-missing docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo curl -L "https://github.com/docker/compose/releases/download/v2.40.3/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+docker-compose --version
+sudo systemctl status docker
+sudo docker run hello-world
+exit
+cd
+vagrant@Parcial2:~$ fdisk /dev/sdd
+Welcome to fdisk (util-linux 2.37.2).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+fdisk: cannot open /dev/sdd: Permission denied
+vagrant@Parcial2:~$
+sudo fdisk /dev/sdd
+vgcreate vg_datos /dev/sdd1
+sudo vgcreate vg_datos /dev/sdd1
+lvcreate -L 5MB vg_datos -n lv_docker
+sudo lvcreate -L 5MB vg_datos -n lv_docker
+lvcreate -L 1.5GB vg_datos -n lv_workareas
+sudo lvcreate -L 1.5GB vg_datos -n lv_workareas
+sudo mkfs.ext4 /dev/mapper/vg_datos-lv_docker
+sudo mount /dev/mapper/vg_datos-lv_docker /var/lib/docker/
+df -h
+sudo mount /dev/mapper/vg_datos-lv_workareas /work/
+sudo mkdir -p /work/
+sudo mount /dev/mapper/vg_datos-lv_workareas /work/
+sudo fdisk -l
+sudo fdisk /dev/sdc
+sudo pvcreate /dev/sdc1 
+vgcreate vg_temp /dev/sdc1
+sudo vgcreate vg_temp /dev/sdc1
+sudo lvcreate -L 512MB vg_temp -n lv_swap
+sudo mkswap /dev/mapper/vg_temp-lv_swap
+sudo swapon /dev/mapper/vg_temp-lv_swap
+free -h
+ sudo systemctl restart docker
+sudo systemctl restart docker
+sudo systemctl status docker
+cat << END >> Punto_A.sh
+ sudo fdisk /dev/sdd
+n
+p
+1
+enter
+enter
+t
+8e
+w
+sudo vgcreate vg_datos /dev/sdd1
+sudo lvcreate -L 5MB vg_datos -n lv_docker
+sudo lvcreate -L 1.5GB vg_datos -n lv_workareas
+sudo mkfs.ext4 /dev/mapper/vg_datos-lv_docker
+sudo mkfs.ext4 /dev/mapper/vg_datos-lv_workareas
+sudo mount /dev/mapper/vg_datos-lv_docker /var/lib/docker/
+df -h
+sudo mkdir -p /work/
+sudo mount /dev/mapper/vg_datos-lv_workareas /work/
+df -h
+sudo fdisk -l
+sudo fdisk /dev/sdc
+n
+p
+1
+enter
+enter
+t
+8e
+w
+sudo pvcreate /dev/sdc1
+sudo vgcreate vg_temp /dev/sdc1
+sudo lvcreate -L 512MB vg_temp -n lv_swap
+sudo mkswap /dev/mapper/vg_temp-lv_swap
+sudo swapon /dev/mapper/vg_temp-lv_swap
+free -h
+sudo systemctl restart docker
+sudo systemctl status docker
+END
+
+mkdir -p RTA_Examen_$(date +%Y%m%d)
+mv Punto_A.sh RTA_Examen_$(date +%Y%m%d)/
+ls RTA_Examen_$(date +%Y%m%d)/
+exit
+cd
+cd UTN-FRA_SO_Examenes/202406/docker/
+vim index.html
+ls
+vim Dockerfile
+docker build -t web1-Caseres /UTN-FRA_SO_Examenes/202406/docker/
+sudo docker build -t web1-Caseres /UTN-FRA_SO_Examenes/202406/docker/
+sudo docker build -t web1-caseres /UTN-FRA_SO_Examenes/202406/docker/
+sudo docker tag web1-caseres gonzalocaseres9/web1-caseres
+sudo docker push gonzalocaseres9/web1-caseres
+vim ~/.docker/config.json
+sudo docker push gonzalocaseres/web1-caseres
+sudo docker push gonzalocaseres9/web1-caseres
+vim ~/.docker/config.json
+sudo docker tag web1-caseres gonzalocaseres9/web1-caseres
+sudo docker push gonzalocaseres9/web1-caseres
+sudo docker login
+sudo docker tag web1-caseres gonzalocaseres9/web1-caseres
+sudo docker push gonzalocaseres9/web1-caseres
+vim run.sh
+chmod +x run.sh
+./run.sh
+history > historial_punto_c.txt
+exit
+cd
+cat historial_punto_c.txt
+history
+cat << END >> Punto_C.sh
+vim index.html
+lo cambie por mis datos
+
+su caseres
+reset
+exit
+cd
+history
+cat << END >> Punto_C.sh
+cd UTN-FRA_SO_Examenes/202406/docker/
+vim index.html
+lo cambie con mis datos
+ls
+vim Dockerfile
+END
+
+cat Dockerfile
+cd UTN-FRA_SO_Examenes/202406/docker/
+cat Dockerfile
+cd
+cat << END >> Punto_C.sh
+escribi lo siguiente en el archivo Dockerfile
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/
+EXPOSE 80
+antes de escribir presione i para pasar a modo insert y despues de escribirlo guarde con :wq
+sudo docker login
+sudo docker tag web1-caseres gonzalocaseres9/web1-caseres
+vim run.sh
+END
+
+cat run.sh
+cd UTN-FRA_SO_Examenes/202406/docker/
+cat run.sh
+cd
+cat << END >> Punto_C.sh
+#!/bin/bash
+docker stop web1-running-caseres 2>/dev/null
+docker rm web1-running-caseres 2>/dev/null
+sudo docker run -d -p 8080:80 --name web1-running-caseres gonzalocaseres9/web1-caseres
+echo "Contenedor web1-running-caseres iniciado en http://localhost:8080"
+chmod +x run.sh
+./run.sh
+END
+
+cat Punto_C.sh
+mv Punto_C.sh RTA_Examen_$(date +%Y%m%d)/
+mv Punto_C.sh RTA_Examen_20251106/
+ls -l
+mkdir -p RTA_Examen_20251107
+cd RTA_Examen_20251105
+ls
+pwd
+mv /home/caseres/RTA_Examen_20251105/Punto_A.sh /home/caseres/RTA_Examen_20251107/
+cd
+mv Punto_C.sh /home/caseres/RTA_Examen_20251107/
+ls RTA_Examen_20251107
+cd RTA_Examen_20251104
+ls
+rm -r RTA_Examen_20251104 RTA_Examen_20251105
+cd
+rm -r RTA_Examen_20251104 RTA_Examen_20251105
+cat << END > /usr/local/bin/caseresAltaUser-Groups.sh
+END
+
+sudo cat << END > /usr/local/bin/caseresAltaUser-Groups.sh
+END
+
+sudo vim /usr/local/bin/caseresAltaUser-Groups.sh
+chmod +x caseresAltaUser-Groups.sh
+cd /usr/local/bin
+chmod +x caseresAltaUser-Groups.sh
+sudo chmod +x caseresAltaUser-Groups.sh
+mv caseresAltaUser-Groups.sh RTA_Examen_20251107
+sudo mv caseresAltaUser-Groups.sh RTA_Examen_20251107
+cat << END >> Punto_B.sh
+sudo vim /usr/local/bin/caseresAltaUser-Groups.sh
+END
+
+cd
+cat << END >> Punto_B.sh
+sudo vim /usr/local/bin/caseresAltaUser-Groups.sh
+END
+
+cd /usr/local/bin
+cat caseresAltaUser-Groups.sh
+cd
+cat caseresAltaUser-Groups.sh
+cd 
+cd RTA_Examen_20251107
+cat caseresAltaUser-Groups.sh
+cd
+ls
+cd RTA_Examen_20251107
+ls
+cd /usr/local/bin
+ls
+/usr/local/bin/RTA_Examen_20251107
+ls -l
+sudo vim RTA_Examen_2025110
+cd
+cd RTA_Examen_20251107
+ls
+vim caseresAltaUser-Groups.sh
+chmod +x caseresAltaUser-Groups.sh
+ls -l
+cd
+cat << END >> Punto_B.sh
+USUARIO=$1 LISTA=$2 ANT_IFS=$IFS IFS=$'\n' for LINEA in cat $LISTA | grep -v ^# do USUARIO=$(echo $LINEA |awk -F ':' '{print $1}') GRUPO=$(echo $LINEA |awk -F ':' '{print $2}') echo "sudo useradd -m -s /bin/bash -g $GRUPO $USUARIO" sudo groupadd $GRUPO sudo useradd -m -s /bin/bash -g $GRUPO -p "$(grep caseres /etc/shadow | awk -F ':' '{print $2}')" done IFS=$ANT_IFS
+END
+
+cd RTA_Examen_20251107
+cat caseresAltaUser-Groups.sh
+cd
+vim Punto_B.sh
+cat << END >> Punto_B.sh
+cd /usr/local/bin
+chmod +x caseresAltaUser-Groups.sh
+cd 
+cd RTA_Examen_20251107
+cp /usr/local/bin/caseresAltaUser-Groups.sh
+END
+
+cd RTA_Examen_20251107
+sudo cp caseresAltaUser-Groups.sh /usr/local/bin/
+cd
+exit
+cd
+cd UTN-FRA_SO_Examenes/202406/ansible/
+ls
+roles ls
+ls roles
+ls roles/2do_parcial
+cd roles/2do_parcial/
+mkdir templates
+cd templates
+vim datos_alumno.j2
+vim datos_equipo.j2
+ls
+cd ..
+cd tasks
+ls
+cd main.yml
+vim main.yml
+mkdir -p /tmp/2do_parcial/alumno
+mkdir -p /tmp/2do_parcial/equipo
+ls -l /tmp/2do_parcial/
+ansible --version
+cd
+exit
+cd
+history
+cd UTN-FRA_SO_Examenes/202406/ansible/
+cd roles/2do_parcial
+ls
+cd vars
+ls
+vim main.yml
+cd ..
+cd templates
+ls
+vim datos_equipo.j2
+cd..
+cd ..
+cd tasks
+ls
+vim main.yml
+cat /etc/sudoers
+sudo cat /etc/sudoers
+sudo ls -l /etc/sudoers.d
+sudo cat /etc/sudoers.d/vagrant
+sudo vim /etc/sudoers.d/2PSupervisores
+sudo ls -l /etc/sudoers.d
+sudo chmod 440 /etc/sudoers.d/2PSupervisores
+sudo ls -l /etc/sudoers.d
+cd ..
+cat /proc/cpuinfo
+cd
+ls
+cd RTA_Examen_20251107
+ls
+cd
+mv Punto_B.sh RTA_Examen_20251107/
+ls RTA_Examen_20251107
+cd RTA_Examen_20251107
+cat << END >> Punto_D.sh
+cd UTN-FRA_SO_Examenes/202406/ansible/
+cd roles/2do_parcial
+ls
+cd vars
+ls
+vim main.yml
+END
+
+cd /UTN-FRA_SO_Examenes/202406/ansible/roles/2do_parcial/vars
+cd
+cd /UTN-FRA_SO_Examenes/202406/ansible/roles/2do_parcial/vars
+cd UTN-FRA_SO_Examenes/202406/ansible/roles/2do_parcial/vars
+vim main.yml
+cd
+cd RTA_Examen_20251107
+cat << END >> Punto_D.sh
+END
+
+ls
+rm Punto_D.sh
+ls
+cat << END >> Punto_D.sh
+cd UTN-FRA_SO_Examenes/202406/ansible/
+ls
+ls roles
+ls roles/2do_parcial
+cd roles/2do_parcial/
+mkdir templates
+cd templates
+vim datos_alumno.j2
+puse i para insert
+escribi:
+Nombre: Gonzalo Roman Apellido: Caseres
+Division: 115
+puse escape
+y guarde y sali con :wq
+vim datos_equipo.j2
+hice lo mismo con datos_equipo.j2, solo que dentro de dicho archivo escribi:
+IP: {{ ansible_default_ipv4.address }}
+Distribución: {{ ansible_facts.distribution }}
+Cantidad de Cores: 2
+ls
+cd ..
+cd tasks
+ls
+vim main.yml
+END
+
+cd
+cd UTN-FRA_SO_Examenes/202406/ansible/roles/2do_parcial/tasks
+vim main.yml
+cd
+cd RTA_Examen_20251107
+cat << END >> Punto_D.sh
+dentro de ese archivo escribi:
+
+END
+
+cd
+cd UTN-FRA_SO_Examenes/202406/ansible/roles/2do_parcial/tasks
+vim main.yml
+cd
+cd RTA_Examen_20251107
+cat << END >> Punto_D.sh
+# tasks file for 2do_parcial
+
+- name: "Datos del alumno"
+  template:
+    src: datos_alumno.j2
+    dest: /tmp/2do_parcial/alumno/datos_alumno.txt
+
+- name: "Datos del equipo"
+  template:
+    src: datos_equipo.j2
+    dest: /tmp/2do_parcial/equipo/datos_equipo.txt
+guarde y sali con :wq despues de hacer escape y de haber escrito todo eso en modo insert
+mkdir -p /tmp/2do_parcial/alumno
+mkdir -p /tmp/2do_parcial/equipo
+ls -l /tmp/2do_parcial/
+sudo cat /etc/sudoers
+sudo ls -l /etc/sudoers.d
+sudo cat /etc/sudoers.d/vagrant
+sudo vim /etc/sudoers.d/2PSupervisores
+presione i para el modo insert y escribi: 
+%2PSupervisores ALL=(ALL) NOPASSWD:ALL
+sali con escape y guarde y sali con :wq
+sudo ls -l /etc/sudoers.d
+sudo chmod 440 /etc/sudoers.d/2PSupervisores
+sudo ls -l /etc/sudoers.d
+END
+
+cat Punto_D.sh
+ls
+cd
+exit
+cd
+ls
+history -a
+exit
+cd
+history -a
+git clone https://github.com/gonza9-commits/UTNFRA_SO_2do_TP_Caseres.git
+ls
+cd UTNFRA_SO_2do_TP_Caseres
+man cp
+cp -a RTA_Examen_20251107 ./
+cp -a /home/caseres/RTA_Examen_20251107 ./
+cp -a /home/caseres/202406 ./
+history -a
+cp /home/caseres/.bash_history ./
+git add .
+git commit -m "Entrega del parcial"
+git config --global user.name "Gonzalo Caseres"
+git config --global user.email "gonzaloromancaseres@gmail.com"
+git commit -m "Entrega del parcial"
+git push origin main
+vim .bash_history
+cp .bash_history ./bash_history_parcial.txt
+vim bash_history_parcial.txt
+git add .
+git commit -m "Entrega del parcial" 
+git push origin main
+vim bash_history_parcial.txt
+git add bash_history_parcial.txt
+git commit -m "Entrega del parcial"
+git push origin main
+mv bash_history_parcial.txt bash_history_parcial_seguro.txt
+git add historial_seguro.txt
+git add bash_history_parcial_seguro.txt
+git commit -m "Historial parcial"
+git push origin main
+git checkout -b entrega-parcial
+rm -f .bash_history
+mv bash_history_parcial_seguro.txt bash_history.txt
+git add .
+git commit -m "Entrega parcial completa"
+git push origin entrega-parcial
+cd
+git clone https://github.com/gonza9-commits/UTNFRA_SO_2do_TP_Caseres.git parcial-limpio
+cd parcial-limpio
+cp -a /home/caseres/UTNFRA_SO_2do_TP_Caseres/RTA_Examen_20251107 ./RTA_Examen_20251107
+cp -a /home/caseres/UTNFRA_SO_2do_TP_Caseres/bash_history.txt ./bash_history.txt
+git add bash_history.txt
+git commit -m "Entrega parcial completa con historial limpio"
+git push origin entrega-parcial
+git checkout -b entrega-parcial
+git push origin entrega-parcial
+cd
+cd UTNFRA_SO_2do_TP_Caseres
+git add .
+git status
+cd
+ls
+cp -a RTA_Examen_20251107 UTNFRA_SO_2do_TP_Caseres/
+cp -a 202406 UTNFRA_SO_2do_TP_Caseres/
+cp -a UTN-FRA_SO_Examenes/202406 UTNFRA_SO_2do_TP_Caseres/
+cd UTNFRA_SO_2do_TP_Caseres
+git add .
+git commit -m "Entrega final."
+git push origin entrega-parcial
+git pull origin entrega-parcial
+git push origin entrega-parcial
+git pull origin entrega-parcial --allow-unrelated-histories
+git pull origin entrega-parcial --straregy==merge --allow-unrelated-histories
+git pull origin entrega-parcial --strategy=merge --allow-unrelated-histories
+git push -f origin entrega-parcial
+git log
+git rebase -i cc22f488a78c07d7d7dd78d130a75f145^
+git add .
+git commit -m "Entrega FINAL: Agregando carpetas RTA_Examen y 202406."
+git push origin entrega-parcial
+git pull origin entrega-parcial
+git push -f origin entrega-parcial
+git reset --hard origin/entrega-parcial
+git commit -m "Entrega FINAL: Agregando carpetas RTA_Examen y 202406."
+git push -f origin entrega-parcial
+git checkout --orphan entrega-limpia
+ls
+cp -a ~/RTA_Examen_20251107 .
+cp -a ~/UTN-FRA_SO_Examenes/202406 .
+cp -a ~/bash_history.txt .
